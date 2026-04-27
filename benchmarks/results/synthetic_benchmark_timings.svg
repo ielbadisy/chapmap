@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="260" viewBox="0 0 820 260">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="24" font-family="Arial, sans-serif" font-size="18" font-weight="700">Synthetic benchmark timings</text>
+<text x="20" y="57" font-family="Arial, sans-serif" font-size="13">generate_seconds</text>
+<rect x="180" y="41" width="158" height="20" fill="#3366cc"/>
+<text x="346" y="57" font-family="Arial, sans-serif" font-size="13">0.0013s</text>
+<text x="20" y="95" font-family="Arial, sans-serif" font-size="13">inspect_seconds</text>
+<rect x="180" y="79" width="378" height="20" fill="#3366cc"/>
+<text x="566" y="95" font-family="Arial, sans-serif" font-size="13">0.0031s</text>
+<text x="20" y="133" font-family="Arial, sans-serif" font-size="13">split_seconds</text>
+<rect x="180" y="117" width="610" height="20" fill="#3366cc"/>
+<text x="798" y="133" font-family="Arial, sans-serif" font-size="13">0.0050s</text>
+<text x="20" y="171" font-family="Arial, sans-serif" font-size="13">group_seconds</text>
+<rect x="180" y="155" width="292" height="20" fill="#3366cc"/>
+<text x="480" y="171" font-family="Arial, sans-serif" font-size="13">0.0024s</text>
+<text x="20" y="209" font-family="Arial, sans-serif" font-size="13">report_seconds</text>
+<rect x="180" y="193" width="12" height="20" fill="#3366cc"/>
+<text x="200" y="209" font-family="Arial, sans-serif" font-size="13">0.0001s</text>
+</svg>

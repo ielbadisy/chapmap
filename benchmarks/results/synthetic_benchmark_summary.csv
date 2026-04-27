@@ -1,0 +1,2 @@
+books,chapters_per_book,pages_per_chapter,total_input_pages,chapter_pdfs_created,grouped_pdfs_created,total_seconds,generate_seconds,inspect_seconds,split_seconds,group_seconds,report_seconds
+1,3,1,3,3,3,0.0119,0.0013,0.0031,0.005,0.0024,0.0001
