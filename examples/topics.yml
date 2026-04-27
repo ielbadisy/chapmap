@@ -1,0 +1,26 @@
+topics:
+  theory:
+    label: "Theory"
+    folder: "01_theory"
+    keywords:
+      - theory
+      - foundations
+      - principles
+
+  methods:
+    label: "Methods"
+    folder: "02_methods"
+    keywords:
+      - method
+      - methods
+      - analysis
+      - procedure
+
+  applications:
+    label: "Applications"
+    folder: "03_applications"
+    keywords:
+      - application
+      - case study
+      - example
+

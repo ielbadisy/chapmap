@@ -1,0 +1,38 @@
+[project]
+name = "chapmap"
+version = "0.1.0"
+description = "A Python CLI tool for splitting PDF books into chapter-level files and grouping similar chapters by topic."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Imad EL BADISY" }
+]
+dependencies = [
+  "typer>=0.12",
+  "rich>=13",
+  "pypdf>=4",
+  "pandas>=2",
+  "pyyaml>=6",
+  "rapidfuzz>=3"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "ruff"
+]
+
+[project.scripts]
+chapmap = "chapmap.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
