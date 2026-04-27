@@ -12,6 +12,14 @@ chapmap report
 ```
 
 through the Python library functions, then prints JSON metrics.
+It also writes a small report bundle:
+
+```text
+benchmarks/results/
+  synthetic_benchmark_summary.csv
+  synthetic_benchmark_report.md
+  synthetic_benchmark_timings.svg
+```
 
 ## Run
 
@@ -31,9 +39,15 @@ Keep generated files for inspection:
 python benchmarks/run_synthetic_benchmark.py --keep-workdir
 ```
 
+Write outputs somewhere else:
+
+```bash
+python benchmarks/run_synthetic_benchmark.py --report-dir /tmp/chapmap-benchmark
+```
+
 ## Notes
 
 - The benchmark uses synthetic blank PDFs only.
 - It measures local filesystem and PDF-processing overhead, not topic quality.
 - It uses a generic topic YAML created inside the benchmark work directory.
-
+- The SVG plot is generated directly, so no plotting dependency is required.

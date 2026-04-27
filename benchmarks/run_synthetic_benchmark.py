@@ -9,6 +9,7 @@ still exercising the same filesystem, PDF, index, and grouping paths.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import shutil
 import sys
@@ -29,6 +30,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--chapters", type=int, default=8, help="Chapters per synthetic book.")
     parser.add_argument("--pages-per-chapter", type=int, default=4, help="Pages per chapter.")
     parser.add_argument("--workdir", type=Path, default=Path("benchmarks/workdir"))
+    parser.add_argument(
+        "--report-dir",
+        type=Path,
+        default=Path("benchmarks/results"),
+        help="Directory for CSV, Markdown, and SVG benchmark outputs.",
+    )
     parser.add_argument(
         "--keep-workdir", action="store_true", help="Keep generated benchmark files."
     )
@@ -98,6 +105,8 @@ def main() -> int:
         [path for path in grouped.glob("**/*.pdf") if "00_index" not in path.parts]
     )
     metrics["workdir"] = str(workdir)
+    metrics["report_dir"] = str(args.report_dir)
+    _write_outputs(metrics, args.report_dir)
 
     print(json.dumps(metrics, indent=2, sort_keys=True))
     if not args.keep_workdir:
@@ -151,6 +160,99 @@ def _topics_yaml() -> str:
     keywords:
       - applications
 """
+
+
+def _write_outputs(metrics: dict[str, object], report_dir: Path) -> None:
+    report_dir.mkdir(parents=True, exist_ok=True)
+    flat = _flatten_metrics(metrics)
+    _write_csv(report_dir / "synthetic_benchmark_summary.csv", flat)
+    _write_markdown(report_dir / "synthetic_benchmark_report.md", metrics, flat)
+    _write_svg_plot(report_dir / "synthetic_benchmark_timings.svg", metrics["timings"])
+
+
+def _flatten_metrics(metrics: dict[str, object]) -> dict[str, object]:
+    timings = metrics["timings"]
+    row = {
+        "books": metrics["books"],
+        "chapters_per_book": metrics["chapters_per_book"],
+        "pages_per_chapter": metrics["pages_per_chapter"],
+        "total_input_pages": metrics["total_input_pages"],
+        "chapter_pdfs_created": metrics["chapter_pdfs_created"],
+        "grouped_pdfs_created": metrics["grouped_pdfs_created"],
+        "total_seconds": metrics["total_seconds"],
+    }
+    for key, value in timings.items():
+        row[key] = value
+    return row
+
+
+def _write_csv(path: Path, row: dict[str, object]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(row))
+        writer.writeheader()
+        writer.writerow(row)
+
+
+def _write_markdown(path: Path, metrics: dict[str, object], row: dict[str, object]) -> None:
+    lines = [
+        "# Synthetic Benchmark Report",
+        "",
+        "## Summary Table",
+        "",
+        "| Metric | Value |",
+        "|---|---:|",
+        *[f"| `{key}` | {value} |" for key, value in row.items()],
+        "",
+        "## Output Files",
+        "",
+        "- `synthetic_benchmark_summary.csv`",
+        "- `synthetic_benchmark_timings.svg`",
+        "",
+        "## Notes",
+        "",
+        "- Inputs are synthetic blank PDFs with outlines.",
+        "- Timings are local runtime observations, not a formal performance guarantee.",
+        f"- Temporary work directory: `{metrics['workdir']}`",
+        "",
+    ]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def _write_svg_plot(path: Path, timings: dict[str, float]) -> None:
+    width = 820
+    row_height = 38
+    left = 180
+    right = 30
+    top = 35
+    max_bar_width = width - left - right
+    height = top + row_height * len(timings) + 35
+    max_value = max(timings.values()) if timings else 1.0
+    rows = [
+        '<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="white"/>',
+        '<text x="20" y="24" font-family="Arial, sans-serif" font-size="18" '
+        'font-weight="700">Synthetic benchmark timings</text>',
+    ]
+    for index, (label, value) in enumerate(timings.items()):
+        y = top + index * row_height
+        bar_width = 0 if max_value == 0 else max(2, int((value / max_value) * max_bar_width))
+        rows.extend(
+            [
+                f'<text x="20" y="{y + 22}" font-family="Arial, sans-serif" '
+                f'font-size="13">{_escape_svg(label)}</text>',
+                f'<rect x="{left}" y="{y + 6}" width="{bar_width}" height="20" fill="#3366cc"/>',
+                f'<text x="{left + bar_width + 8}" y="{y + 22}" '
+                'font-family="Arial, sans-serif" font-size="13">'
+                f"{value:.4f}s</text>",
+            ]
+        )
+    rows.append("</svg>")
+    path.write_text("\n".join(rows), encoding="utf-8")
+
+
+def _escape_svg(value: str) -> str:
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 if __name__ == "__main__":

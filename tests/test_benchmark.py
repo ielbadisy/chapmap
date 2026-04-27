@@ -17,6 +17,8 @@ def test_synthetic_benchmark_runs_at_tiny_scale(tmp_path: Path):
             "1",
             "--workdir",
             str(tmp_path / "bench"),
+            "--report-dir",
+            str(tmp_path / "results"),
         ],
         check=True,
         capture_output=True,
@@ -26,3 +28,6 @@ def test_synthetic_benchmark_runs_at_tiny_scale(tmp_path: Path):
     assert metrics["books"] == 1
     assert metrics["chapter_pdfs_created"] == 2
     assert metrics["grouped_pdfs_created"] == 2
+    assert (tmp_path / "results" / "synthetic_benchmark_summary.csv").exists()
+    assert (tmp_path / "results" / "synthetic_benchmark_report.md").exists()
+    assert (tmp_path / "results" / "synthetic_benchmark_timings.svg").exists()
