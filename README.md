@@ -48,3 +48,13 @@ pytest
 ruff check .
 ```
 
+## Benchmark
+
+Run the synthetic workflow benchmark:
+
+```bash
+python benchmarks/run_synthetic_benchmark.py
+```
+
+See `docs/benchmark.md` for details.
+
