@@ -17,7 +17,7 @@ def test_cli_help():
 def test_group_help():
     result = runner.invoke(app, ["group", "--help"], terminal_width=120)
     assert result.exit_code == 0
-    assert "--topics" in result.output
+    assert "Group chapter PDFs" in result.output
 
 
 def test_group_dry_run_without_topics_is_uncertain(tmp_path: Path):
