@@ -9,13 +9,13 @@ runner = CliRunner()
 
 
 def test_cli_help():
-    result = runner.invoke(app, ["--help"])
+    result = runner.invoke(app, ["--help"], terminal_width=120)
     assert result.exit_code == 0
     assert "inspect" in result.output
 
 
 def test_group_help():
-    result = runner.invoke(app, ["group", "--help"])
+    result = runner.invoke(app, ["group", "--help"], terminal_width=120)
     assert result.exit_code == 0
     assert "--topics" in result.output
 
