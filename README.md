@@ -13,6 +13,26 @@ It is topic-agnostic. The core package does not assume a subject taxonomy. Provi
 
 ## Installation
 
+From PyPI:
+
+```bash
+pip install chapmap
+```
+
+For an isolated command-line installation:
+
+```bash
+pipx install chapmap
+```
+
+From GitHub:
+
+```bash
+pip install git+https://github.com/ielbadisy/chapmap.git
+```
+
+For development from a local checkout:
+
 ```bash
 pip install -e .
 ```
@@ -48,6 +68,8 @@ pytest
 ruff check .
 ```
 
+Release notes for maintainers are in [`docs/release.md`](docs/release.md).
+
 ## Benchmark
 
 Run the synthetic workflow benchmark:
@@ -57,4 +79,3 @@ python benchmarks/run_synthetic_benchmark.py
 ```
 
 See `docs/benchmark.md` for details.
-
